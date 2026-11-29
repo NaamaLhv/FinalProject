@@ -8,5 +8,7 @@ namespace ConsoleClient.Model
 {
     internal class BaseEntity
     {
+        //mm
+        //5
     }
 }
