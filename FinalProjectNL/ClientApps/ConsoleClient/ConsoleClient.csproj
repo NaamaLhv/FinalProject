@@ -44,8 +44,12 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Model\BaseEntity.cs" />
+    <Compile Include="Model\CitiesList.cs" />
     <Compile Include="Model\City.cs" />
     <Compile Include="Model\Person.cs" />
+    <Compile Include="Model\Student.cs" />
+    <Compile Include="Model\StudentsList.cs" />
+    <Compile Include="Model\StudentStatus.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -57,7 +61,8 @@
     <Folder Include="ViewModel\" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Queries\CreatEntity.sql" />
+    <Content Include="Queries\Create.sql" />
+    <Content Include="Queries\Insert.sql" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
