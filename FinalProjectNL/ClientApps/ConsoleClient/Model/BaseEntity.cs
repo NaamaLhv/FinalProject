@@ -4,11 +4,15 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ConsoleClient.Model
+namespace Model
 {
     internal class BaseEntity
     {
-        //mm
-        //5
+        private int id;
+        public int Id 
+        { 
+            get { return id; }
+            set { id = value; }
+        }
     }
 }
