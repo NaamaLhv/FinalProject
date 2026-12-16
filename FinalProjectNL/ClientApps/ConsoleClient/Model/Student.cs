@@ -1,48 +1,26 @@
-﻿// Student.cs
+﻿using Model;
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
 namespace Model
 {
-    /// <summary>
-    /// מייצגת סטודנט בקמפוס (טבלת StudentTBL).
-    /// יורשת מ-Person, מכילה אובייקטים עבור התואר והסטטוס האקדמי,
-    /// וכן אוסף פנימי של השיעורים בהם הסטודנט רשום (יחס יחיד-רבים).
-    /// </summary>
     public class Student : Person
     {
-        
-        private StudentStatus studentStatus; // יחס הכלה במקום StudentStatusId
-        private DateTime registrationDate = DateTime.Today;
+        private ProgramType currentProgram;   // תוכנית גמילה / תוכנית שירותים
+        private TrainingStage currentStage;   // השלב הנוכחי מתוך ה-7
+        private TrainingStage recommendedStage; // המלצת המערכת האוטומטית (ממתינה לאישור מורשה)
+        private DateTime programStartDate;    // תאריך תחילת התוכנית (למעקב של 3-4 חודשים)
+        private int removalHoursPerDay;       // שעות הסרת חיתול ביום (למשל מינימום 3 שעות)
+        private int intervalMinutes;          // מרווח לקיחה לשירותים בדקות (למשל 60-75 דקות)
 
-        public StudentStatus StudentStatus
-        {
-            get { return studentStatus; }
-            set { studentStatus = value; }
-        }
-
-        public DateTime RegistrationDate
-        {
-            get { return registrationDate; }
-            set { registrationDate = value; }
-        }
-
-        // --- שדות מחושבים (אינם נשמרים במסד הנתונים) ---
-
-        // שדה מחושב: ותק לימודים בשנים
-        public int StudyYears
-        {
-            get
-            {
-                int years = DateTime.Today.Year - RegistrationDate.Year;
-                if (RegistrationDate.Date > DateTime.Today.AddYears(-years))
-                {
-                    years--;
-                }
-                return years < 0 ? 0 : years;
-            }
-        }
-
-        public Student() { }
+        public ProgramType CurrentProgram { get => currentProgram; set => currentProgram = value; }
+        public TrainingStage CurrentStage { get => currentStage; set => currentStage = value; }
+        public TrainingStage RecommendedStage { get => recommendedStage; set => recommendedStage = value; }
+        public DateTime ProgramStartDate { get => programStartDate; set => programStartDate = value; }
+        public int RemovalHoursPerDay { get => removalHoursPerDay; set => removalHoursPerDay = value; }
+        public int IntervalMinutes { get => intervalMinutes; set => intervalMinutes = value; }
     }
 }

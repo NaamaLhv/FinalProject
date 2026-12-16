@@ -44,12 +44,20 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Model\BaseEntity.cs" />
-    <Compile Include="Model\CitiesList.cs" />
-    <Compile Include="Model\City.cs" />
+    <Compile Include="Model\EventOutcome.cs" />
+    <Compile Include="Model\EventType.cs" />
     <Compile Include="Model\Person.cs" />
+    <Compile Include="Model\ProgramType.cs" />
     <Compile Include="Model\Student.cs" />
-    <Compile Include="Model\StudentsList.cs" />
-    <Compile Include="Model\StudentStatus.cs" />
+    <Compile Include="Model\StudentPerson.cs" />
+    <Compile Include="Model\tmpClass\CitiesList.cs" />
+    <Compile Include="Model\tmpClass\City.cs" />
+    <Compile Include="Model\tmpClass\StudentsList.cs" />
+    <Compile Include="Model\tmpClass\StudentStatus.cs" />
+    <Compile Include="Model\ToiletEvent.cs" />
+    <Compile Include="Model\ToiletEventsList.cs" />
+    <Compile Include="Model\TrainingStage.cs" />
+    <Compile Include="Model\User.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
