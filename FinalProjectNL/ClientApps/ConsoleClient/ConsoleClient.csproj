@@ -12,6 +12,21 @@
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -43,32 +58,63 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Model\AssistantsList.cs" />
     <Compile Include="Model\BaseEntity.cs" />
+    <Compile Include="Model\CoordinatorsList.cs" />
     <Compile Include="Model\EventOutcome.cs" />
+    <Compile Include="Model\EventOutcomesList.cs" />
     <Compile Include="Model\EventType.cs" />
+    <Compile Include="Model\ExcretionTypesList.cs" />
+    <Compile Include="Model\ParentsList.cs" />
+    <Compile Include="Model\PeopleList.cs" />
     <Compile Include="Model\Person.cs" />
+    <Compile Include="Model\PersonRelationsList.cs" />
     <Compile Include="Model\ProgramType.cs" />
+    <Compile Include="Model\ProgramTypesList.cs" />
     <Compile Include="Model\Student.cs" />
     <Compile Include="Model\StudentPerson.cs" />
+    <Compile Include="Model\StudentsList.cs" />
+    <Compile Include="Model\TeachersList.cs" />
+    <Compile Include="Model\TherapistsList.cs" />
     <Compile Include="Model\tmpClass\CitiesList.cs" />
     <Compile Include="Model\tmpClass\City.cs" />
     <Compile Include="Model\tmpClass\StudentsList.cs" />
     <Compile Include="Model\tmpClass\StudentStatus.cs" />
     <Compile Include="Model\ToiletEvent.cs" />
     <Compile Include="Model\ToiletEventsList.cs" />
+    <Compile Include="Model\ToiletingEventsList.cs" />
     <Compile Include="Model\TrainingStage.cs" />
+    <Compile Include="Model\TrainingStagesList.cs" />
     <Compile Include="Model\User.cs" />
+    <Compile Include="Model\UsersList.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ViewModel\BaseDB.cs" />
+    <Compile Include="ViewModel\ProgramTypeDB.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="App_Data\" />
-    <Folder Include="ViewModel\" />
+    <BootstrapperPackage Include=".NETFramework,Version=v4.7.2">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.7.2 %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="App_Data\TrackCareDB.mdf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="App_Data\TrackCareDB_log.ldf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <DependentUpon>TrackCareDB.mdf</DependentUpon>
+    </Content>
     <Content Include="Queries\Create.sql" />
     <Content Include="Queries\Insert.sql" />
   </ItemGroup>
