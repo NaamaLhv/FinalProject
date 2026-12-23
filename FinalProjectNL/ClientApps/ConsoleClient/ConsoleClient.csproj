@@ -64,11 +64,11 @@
     <Compile Include="Model\EventOutcome.cs" />
     <Compile Include="Model\EventOutcomesList.cs" />
     <Compile Include="Model\EventType.cs" />
-    <Compile Include="Model\ExcretionTypesList.cs" />
+    <Compile Include="Model\EventTypesList.cs" />
     <Compile Include="Model\ParentsList.cs" />
     <Compile Include="Model\PeopleList.cs" />
     <Compile Include="Model\Person.cs" />
-    <Compile Include="Model\PersonRelationsList.cs" />
+    <Compile Include="Model\StudentPersonsList.cs" />
     <Compile Include="Model\ProgramType.cs" />
     <Compile Include="Model\ProgramTypesList.cs" />
     <Compile Include="Model\Student.cs" />
@@ -76,13 +76,8 @@
     <Compile Include="Model\StudentsList.cs" />
     <Compile Include="Model\TeachersList.cs" />
     <Compile Include="Model\TherapistsList.cs" />
-    <Compile Include="Model\tmpClass\CitiesList.cs" />
-    <Compile Include="Model\tmpClass\City.cs" />
-    <Compile Include="Model\tmpClass\StudentsList.cs" />
-    <Compile Include="Model\tmpClass\StudentStatus.cs" />
     <Compile Include="Model\ToiletEvent.cs" />
     <Compile Include="Model\ToiletEventsList.cs" />
-    <Compile Include="Model\ToiletingEventsList.cs" />
     <Compile Include="Model\TrainingStage.cs" />
     <Compile Include="Model\TrainingStagesList.cs" />
     <Compile Include="Model\User.cs" />

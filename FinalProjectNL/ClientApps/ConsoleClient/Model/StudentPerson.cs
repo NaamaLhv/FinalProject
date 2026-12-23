@@ -19,23 +19,5 @@ namespace Model
         public string RelationType { get => relationType; set => relationType = value; }
     }
 
-    // מחלקת האוסף התואמת עם 3 הבנאים הקבועים
-    public class StudentPersonsList : List<StudentPerson>
-    {
-        public StudentPersonsList() { }
-        public StudentPersonsList(IEnumerable<StudentPerson> list) : base(list) { }
-        public StudentPersonsList(IEnumerable<BaseEntity> list) : base(list.Cast<StudentPerson>().ToList()) { }
 
-        // שליפת כל אנשי הקשר והצוות של תלמיד מסוים
-        public StudentPersonsList GetPeopleByStudent(int studentId)
-        {
-            return new StudentPersonsList(this.Where(sp => sp.Student.Id == studentId));
-        }
-
-        // שליפת כל התלמידים המשויכים לאדם מסוים (למשל כל התלמידים של מורה או הילדים של הורה)
-        public StudentPersonsList GetStudentsByPerson(int personId)
-        {
-            return new StudentPersonsList(this.Where(sp => sp.Person.Id == personId));
-        }
-    }
 }
