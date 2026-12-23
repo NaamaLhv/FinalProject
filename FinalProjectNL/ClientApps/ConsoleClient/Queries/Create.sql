@@ -10,9 +10,9 @@ CREATE TABLE ProgramTypesTbl (
 -- 7 שלבי ההתפתחות לפי מודל בית איזי שפירא
 CREATE TABLE TrainingStagesTbl (
     Id INT IDENTITY(1,1) PRIMARY KEY,
-    StageName NVARCHAR(100) NOT NULL,
+    StageName NVARCHAR(50) NOT NULL,
     StageOrder INT NOT NULL,
-    RequiredSuccessRate FLOAT NOT NULL
+    RequiredSuccessRate FLOAT NOT NULL DEFAULT 0
 );
 
 -- סוג תיעוד בטבלה השבועית (הצלחה בשירותים / פספוס / לקיחה ללא עשייה)
