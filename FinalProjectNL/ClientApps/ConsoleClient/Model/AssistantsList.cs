@@ -15,14 +15,14 @@ namespace Model
             if (string.IsNullOrWhiteSpace(namePart))
                 return new AssistantsList(this);
             return new AssistantsList(this.Where(a =>
-                (a.Person.FirstName != null && a.Person.FirstName.Contains(namePart)) ||
-                (a.Person.LastName != null && a.Person.LastName.Contains(namePart))));
+                (a.FirstName != null && a.FirstName.Contains(namePart)) ||
+                (a.LastName != null && a.LastName.Contains(namePart))));
         }
 
         // מיון לפי שם משפחה ואז פרטי
         public AssistantsList SortByName()
         {
-            return new AssistantsList(this.OrderBy(a => a.Person.LastName).ThenBy(a => a.Person.FirstName));
+            return new AssistantsList(this.OrderBy(a => a.LastName).ThenBy(a => a.FirstName));
         }
     }
 }

@@ -15,14 +15,14 @@ namespace Model
             if (string.IsNullOrWhiteSpace(namePart))
                 return new CoordinatorsList(this);
             return new CoordinatorsList(this.Where(c =>
-                (c.Person.FirstName != null && c.Person.FirstName.Contains(namePart)) ||
-                (c.Person.LastName != null && c.Person.LastName.Contains(namePart))));
+                (c.FirstName != null && c.FirstName.Contains(namePart)) ||
+                (c.LastName != null && c.LastName.Contains(namePart))));
         }
 
         // מיון לפי שם משפחה ואז פרטי
         public CoordinatorsList SortByName()
         {
-            return new CoordinatorsList(this.OrderBy(c => c.Person.LastName).ThenBy(c => c.Person.FirstName));
+            return new CoordinatorsList(this.OrderBy(c => c.LastName).ThenBy(c => c.FirstName));
         }
     }
 }
