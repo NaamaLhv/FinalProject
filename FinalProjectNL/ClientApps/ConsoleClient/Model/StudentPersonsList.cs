@@ -10,15 +10,15 @@ namespace Model
         public StudentPersonsList(IEnumerable<BaseEntity> list) : base(list.Cast<StudentPerson>().ToList()) { }
 
         // סינון כל הקשרים של תלמיד ספציפי
-        public StudentPersonsList GetByStudentId(int studentPersonId)
+        public StudentPersonsList GetByStudentId(int studentId)
         {
-            return new StudentPersonsList(Enumerable.Where<StudentPerson>(this, (System.Func<StudentPerson, bool>)(r => r.Student != null && r.Student.Id == studentPersonId)));
+            return new StudentPersonsList(Enumerable.Where<StudentPerson>(this, (System.Func<StudentPerson, bool>)(r => r.Student != null && r.Student.Id == studentId)));
         }
 
         // סינון כל התלמידים המשויכים למלווה/הורה/איש צוות ספציפי
-        public StudentPersonsList GetBySupporterId(int supporterPersonId)
+        public StudentPersonsList GetBySupporterId(int PersonId)
         {
-            return new StudentPersonsList(Enumerable.Where<StudentPerson>(this, (System.Func<StudentPerson, bool>)(r => r.Person != null && r.Person.Id == supporterPersonId)));
+            return new StudentPersonsList(Enumerable.Where<StudentPerson>(this, (System.Func<StudentPerson, bool>)(r => r.Person != null && r.Person.Id == PersonId)));
         }
 
         // סינון לפי סוג קשר (למשל: "אמא", "מחנכת")
@@ -32,7 +32,9 @@ namespace Model
         // מיון לפי סוג קשר
         public StudentPersonsList SortByRelationType()
         {
-            return new StudentPersonsList(Enumerable.OrderBy<StudentPerson,>(this, r => r.RelationType));
+            //return new StudentPersonsList(Enumerable.OrderBy<StudentPerson,>(this, r => r.RelationType));
+
+            return new StudentPersonsList(this.OrderBy(r => r.RelationType));
         }
     }
 }

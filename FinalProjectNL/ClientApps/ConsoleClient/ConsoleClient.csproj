@@ -12,6 +12,7 @@
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
     <PublishUrl>publish\</PublishUrl>
     <Install>true</Install>
     <InstallFrom>Disk</InstallFrom>
@@ -24,7 +25,6 @@
     <MapFileExtensions>true</MapFileExtensions>
     <ApplicationRevision>0</ApplicationRevision>
     <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
-    <IsWebBootstrapper>false</IsWebBootstrapper>
     <UseApplicationTrust>false</UseApplicationTrust>
     <BootstrapperEnabled>true</BootstrapperEnabled>
   </PropertyGroup>
@@ -58,13 +58,16 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Model\Assistant.cs" />
     <Compile Include="Model\AssistantsList.cs" />
     <Compile Include="Model\BaseEntity.cs" />
+    <Compile Include="Model\Coordinator.cs" />
     <Compile Include="Model\CoordinatorsList.cs" />
     <Compile Include="Model\EventOutcome.cs" />
     <Compile Include="Model\EventOutcomesList.cs" />
     <Compile Include="Model\EventType.cs" />
     <Compile Include="Model\EventTypesList.cs" />
+    <Compile Include="Model\Parent.cs" />
     <Compile Include="Model\ParentsList.cs" />
     <Compile Include="Model\PeopleList.cs" />
     <Compile Include="Model\Person.cs" />
@@ -74,7 +77,9 @@
     <Compile Include="Model\Student.cs" />
     <Compile Include="Model\StudentPerson.cs" />
     <Compile Include="Model\StudentsList.cs" />
+    <Compile Include="Model\Teacher.cs" />
     <Compile Include="Model\TeachersList.cs" />
+    <Compile Include="Model\Therapist.cs" />
     <Compile Include="Model\TherapistsList.cs" />
     <Compile Include="Model\ToiletEvent.cs" />
     <Compile Include="Model\ToiletEventsList.cs" />
@@ -113,5 +118,6 @@
     <Content Include="Queries\Create.sql" />
     <Content Include="Queries\Insert.sql" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

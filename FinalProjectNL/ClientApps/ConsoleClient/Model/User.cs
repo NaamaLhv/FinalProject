@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Model
 {
-    public abstract class User
+    public class User: BaseEntity
     {
         private string username;
         private string password;
@@ -18,9 +18,6 @@ namespace Model
         public Person Person { get => person; set => person = value; }
 
     }
-    public class Coordinator : User { } // רכזת - הרשאת על ואישור מעבר שלב
-    public class Teacher : User { } // מחנכת כיתה (Case Manager)
-    public class Assistant : User { } // סייעת כיתתית (מתעדת שוטפת בשטח)
-    public class Therapist : User { } // צוות מקצועות הבריאות (ריפוי בעיסוק, קלינאית, פיזיו, עו"ס)
-    public class Parent : User { } // הורה (מתעד בבית וצופה בילד שלו)
+    
+   
 }

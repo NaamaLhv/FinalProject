@@ -1,36 +1,32 @@
-﻿-- 1. יצירת טבלאות עזר וסטטוסים (יורשות מ-BaseEntity)
-
--- סוגי תוכניות (תוכנית גמילה / תוכנית שירותים)
+﻿---------------------------------------------------------------------
+-- 1. טבלאות עזר (ללא תלות בטבלאות אחרות)
+---------------------------------------------------------------------
 CREATE TABLE ProgramTypesTbl (
     Id INT IDENTITY(1,1) PRIMARY KEY,
-    ProgramName NVARCHAR(50) NOT NULL,
-    Description NVARCHAR(500) NULL
+    ProgramName NVARCHAR(50) NOT NULL UNIQUE,
+    Description NVARCHAR(100) NULL
 );
 
--- 7 שלבי ההתפתחות לפי מודל בית איזי שפירא
 CREATE TABLE TrainingStagesTbl (
     Id INT IDENTITY(1,1) PRIMARY KEY,
-    StageName NVARCHAR(50) NOT NULL,
-    StageOrder INT NOT NULL,
+    StageName NVARCHAR(50) NOT NULL UNIQUE,
+    StageOrder INT NOT NULL UNIQUE,
     RequiredSuccessRate FLOAT NOT NULL DEFAULT 0
 );
 
--- סוג תיעוד בטבלה השבועית (הצלחה בשירותים / פספוס / לקיחה ללא עשייה)
 CREATE TABLE EventOutcomesTbl (
     Id INT IDENTITY(1,1) PRIMARY KEY,
-    OutcomeName NVARCHAR(100) NOT NULL
+    OutcomeName NVARCHAR(100) NOT NULL UNIQUE
 );
 
--- סוג יציאה (שתן / צואה / ללא)
 CREATE TABLE EventTypesTbl (
     Id INT IDENTITY(1,1) PRIMARY KEY,
-    TypeName NVARCHAR(50) NOT NULL
+    TypeName NVARCHAR(50) NOT NULL UNIQUE
 );
 
 ---------------------------------------------------------------------
--- 2. היררכיית אנשים, תלמידים ומשתמשים (Table-Per-Type - TPT)
-
--- טבלת העל: כל האנשים במערכת (תלמידים, צוות והורים)
+-- 2. טבלת האב לכל האנשים במערכת
+---------------------------------------------------------------------
 CREATE TABLE PeopleTbl (
     Id INT IDENTITY(1,1) PRIMARY KEY,
     FirstName NVARCHAR(50) NOT NULL,
@@ -38,70 +34,84 @@ CREATE TABLE PeopleTbl (
     BirthDate DATE NOT NULL
 );
 
--- טבלת תלמידים (קשר 1:1 עם PeopleTbl)
+---------------------------------------------------------------------
+-- 3. טבלאות הבנים של PeopleTbl: תלמידים ומשתמשים
+--    לכל טבלה אוטו-נמברינג משלה + PersonId ייחודי
+---------------------------------------------------------------------
 CREATE TABLE StudentsTbl (
-    Id INT PRIMARY KEY,
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    PersonId INT NOT NULL UNIQUE,
     CurrentProgramId INT NULL,
     CurrentStageId INT NULL,
     RecommendedStageId INT NULL,
-    ProgramStartDate DATE NOT NULL,
+    ProgramStartDate DATETIME NOT NULL DEFAULT GETDATE(),
     RemovalHoursPerDay INT NOT NULL DEFAULT 0,
     IntervalMinutes INT NOT NULL DEFAULT 60,
-    CONSTRAINT FK_Students_People FOREIGN KEY (Id) REFERENCES PeopleTbl(Id) ON DELETE CASCADE,
-    CONSTRAINT FK_Students_ProgramType FOREIGN KEY (CurrentProgramId) REFERENCES ProgramTypesTbl(Id),
+    CONSTRAINT FK_Students_People FOREIGN KEY (PersonId) REFERENCES PeopleTbl(Id),
+    CONSTRAINT FK_Students_Program FOREIGN KEY (CurrentProgramId) REFERENCES ProgramTypesTbl(Id),
     CONSTRAINT FK_Students_CurrentStage FOREIGN KEY (CurrentStageId) REFERENCES TrainingStagesTbl(Id),
     CONSTRAINT FK_Students_RecommendedStage FOREIGN KEY (RecommendedStageId) REFERENCES TrainingStagesTbl(Id)
 );
 
--- טבלת משתמשי מערכת מתחברים (קשר 1:1 עם PeopleTbl)
 CREATE TABLE UsersTbl (
-    Id INT PRIMARY KEY,
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    PersonId INT NOT NULL UNIQUE,
     Username NVARCHAR(50) NOT NULL UNIQUE,
-    Pasword NVARCHAR(255) NOT NULL,
+    Pasword NVARCHAR(100) NOT NULL, -- בכוונה Pasword כדי להימנע ממילה שמורה ב-SQL
     Phone NVARCHAR(20) NULL,
-    CONSTRAINT FK_Users_People FOREIGN KEY (Id) REFERENCES PeopleTbl(Id) ON DELETE CASCADE
+    CONSTRAINT FK_Users_People FOREIGN KEY (PersonId) REFERENCES PeopleTbl(Id)
 );
 
--- טבלאות תפקידי משתמשים (קשר 1:1 עם UsersTbl)
+----------------------------------------------------------------------
+-- 4. טבלאות התפקידים (בנים של PeopleTbl)
+--    לכל טבלה אוטו-נמברינג משלה + PersonId ייחודי
+---------------------------------------------------------------------
 CREATE TABLE CoordinatorsTbl (
-    Id INT PRIMARY KEY,
-    CONSTRAINT FK_Coordinators_Users FOREIGN KEY (Id) REFERENCES UsersTbl(Id) ON DELETE CASCADE
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    PersonId INT NOT NULL UNIQUE,
+    CONSTRAINT FK_Coordinators_People FOREIGN KEY (PersonId) REFERENCES PeopleTbl(Id)
 );
 
 CREATE TABLE TeachersTbl (
-    Id INT PRIMARY KEY,
-    CONSTRAINT FK_Teachers_Users FOREIGN KEY (Id) REFERENCES UsersTbl(Id) ON DELETE CASCADE
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    PersonId INT NOT NULL UNIQUE,
+    CONSTRAINT FK_Teachers_People FOREIGN KEY (PersonId) REFERENCES PeopleTbl(Id)
 );
 
 CREATE TABLE AssistantsTbl (
-    Id INT PRIMARY KEY,
-    CONSTRAINT FK_Assistants_Users FOREIGN KEY (Id) REFERENCES UsersTbl(Id) ON DELETE CASCADE
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    PersonId INT NOT NULL UNIQUE,
+    CONSTRAINT FK_Assistants_People FOREIGN KEY (PersonId) REFERENCES PeopleTbl(Id)
 );
 
 CREATE TABLE TherapistsTbl (
-    Id INT PRIMARY KEY,
-    CONSTRAINT FK_Therapists_Users FOREIGN KEY (Id) REFERENCES UsersTbl(Id) ON DELETE CASCADE
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    PersonId INT NOT NULL UNIQUE,
+    CONSTRAINT FK_Therapists_People FOREIGN KEY (PersonId) REFERENCES PeopleTbl(Id)
 );
 
 CREATE TABLE ParentsTbl (
-    Id INT PRIMARY KEY,
-    CONSTRAINT FK_Parents_Users FOREIGN KEY (Id) REFERENCES UsersTbl(Id) ON DELETE CASCADE
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    PersonId INT NOT NULL UNIQUE,
+    CONSTRAINT FK_Parents_People FOREIGN KEY (PersonId) REFERENCES PeopleTbl(Id)
 );
 
 ---------------------------------------------------------------------
--- 3. טבלאות קישור ואירועים
-
--- טבלת קישור (N:M) עצמית דרך PeopleTbl (מחליפה את StudentAssignment)
-CREATE TABLE PersonRelationsTbl (
+-- 5. טבלת קישור: StudentPersonsTbl (שיוך Student ל-Person)
+---------------------------------------------------------------------
+CREATE TABLE StudentPersonsTbl (
     Id INT IDENTITY(1,1) PRIMARY KEY,
-    StudentPersonId INT NOT NULL,
-    SupporterPersonId INT NOT NULL,
-    RelationType NVARCHAR(100) NULL, -- למשל: "אמא", "מחנכת", "מרפאה בעיסוק"
-    CONSTRAINT FK_PersonRelations_Student FOREIGN KEY (StudentPersonId) REFERENCES PeopleTbl(Id),
-    CONSTRAINT FK_PersonRelations_Supporter FOREIGN KEY (SupporterPersonId) REFERENCES PeopleTbl(Id)
+    StudentId INT NOT NULL,
+    PersonId INT NOT NULL,
+    RelationType NVARCHAR(50) NOT NULL,
+    CONSTRAINT UQ_StudentPersons_Student_Person UNIQUE (StudentId, PersonId),
+    CONSTRAINT FK_StudentPersons_Student FOREIGN KEY (StudentId) REFERENCES StudentsTbl(Id),
+    CONSTRAINT FK_StudentPersons_Person FOREIGN KEY (PersonId) REFERENCES PeopleTbl(Id)
 );
 
--- יומן מעקב אירועי גמילה
+---------------------------------------------------------------------
+-- 6. טבלת אירועי גמילה: ToiletEventsTbl
+---------------------------------------------------------------------
 CREATE TABLE ToiletEventsTbl (
     Id INT IDENTITY(1,1) PRIMARY KEY,
     StudentId INT NOT NULL,
