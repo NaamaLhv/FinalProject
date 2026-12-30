@@ -89,9 +89,22 @@
     <Compile Include="Model\UsersList.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ViewModel\AssistantDB.cs" />
     <Compile Include="ViewModel\BaseDB.cs" />
     <Compile Include="ViewModel\ChangeEntity.cs" />
+    <Compile Include="ViewModel\CoordinatorDB.cs" />
+    <Compile Include="ViewModel\EventOutcomeDB.cs" />
+    <Compile Include="ViewModel\EventTypeDB.cs" />
+    <Compile Include="ViewModel\ParentDB.cs" />
+    <Compile Include="ViewModel\PeopleDB.cs" />
     <Compile Include="ViewModel\ProgramTypeDB.cs" />
+    <Compile Include="ViewModel\StudentDB.cs" />
+    <Compile Include="ViewModel\StudentPersonDB.cs" />
+    <Compile Include="ViewModel\TeacherDB.cs" />
+    <Compile Include="ViewModel\TherapistDB.cs" />
+    <Compile Include="ViewModel\ToiletEventDB.cs" />
+    <Compile Include="ViewModel\TrainingStageDB.cs" />
+    <Compile Include="ViewModel\UserDB.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
@@ -109,16 +122,11 @@
     </BootstrapperPackage>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="App_Data\TrackCareDB.mdf">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="App_Data\TrackCareDB_log.ldf">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-      <DependentUpon>TrackCareDB.mdf</DependentUpon>
-    </Content>
     <Content Include="Queries\Create.sql" />
     <Content Include="Queries\Insert.sql" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -39,15 +39,14 @@ CREATE TABLE PeopleTbl (
 --    לכל טבלה אוטו-נמברינג משלה + PersonId ייחודי
 ---------------------------------------------------------------------
 CREATE TABLE StudentsTbl (
-    Id INT IDENTITY(1,1) PRIMARY KEY,
-    PersonId INT NOT NULL UNIQUE,
-    CurrentProgramId INT NULL,
-    CurrentStageId INT NULL,
-    RecommendedStageId INT NULL,
+    Id INT NOT NULL UNIQUE,
+    CurrentProgramId INT not NULL,
+    CurrentStageId INT not NULL,
+    RecommendedStageId INT not NULL,
     ProgramStartDate DATETIME NOT NULL DEFAULT GETDATE(),
     RemovalHoursPerDay INT NOT NULL DEFAULT 0,
     IntervalMinutes INT NOT NULL DEFAULT 60,
-    CONSTRAINT FK_Students_People FOREIGN KEY (PersonId) REFERENCES PeopleTbl(Id),
+    CONSTRAINT FK_Students_People FOREIGN KEY (Id) REFERENCES PeopleTbl(Id),
     CONSTRAINT FK_Students_Program FOREIGN KEY (CurrentProgramId) REFERENCES ProgramTypesTbl(Id),
     CONSTRAINT FK_Students_CurrentStage FOREIGN KEY (CurrentStageId) REFERENCES TrainingStagesTbl(Id),
     CONSTRAINT FK_Students_RecommendedStage FOREIGN KEY (RecommendedStageId) REFERENCES TrainingStagesTbl(Id)
@@ -67,33 +66,31 @@ CREATE TABLE UsersTbl (
 --    לכל טבלה אוטו-נמברינג משלה + PersonId ייחודי
 ---------------------------------------------------------------------
 CREATE TABLE CoordinatorsTbl (
-    Id INT IDENTITY(1,1) PRIMARY KEY,
-    PersonId INT NOT NULL UNIQUE,
-    CONSTRAINT FK_Coordinators_People FOREIGN KEY (PersonId) REFERENCES PeopleTbl(Id)
+
+    Id INT NOT NULL UNIQUE,
+    CONSTRAINT FK_Coordinators_People FOREIGN KEY (Id) REFERENCES PeopleTbl(Id)
 );
 
 CREATE TABLE TeachersTbl (
-    Id INT IDENTITY(1,1) PRIMARY KEY,
-    PersonId INT NOT NULL UNIQUE,
-    CONSTRAINT FK_Teachers_People FOREIGN KEY (PersonId) REFERENCES PeopleTbl(Id)
+    Id INT NOT NULL UNIQUE,
+    CONSTRAINT FK_Teachers_People FOREIGN KEY (Id) REFERENCES PeopleTbl(Id)
 );
 
 CREATE TABLE AssistantsTbl (
-    Id INT IDENTITY(1,1) PRIMARY KEY,
-    PersonId INT NOT NULL UNIQUE,
-    CONSTRAINT FK_Assistants_People FOREIGN KEY (PersonId) REFERENCES PeopleTbl(Id)
+    Id INT NOT NULL UNIQUE,
+    CONSTRAINT FK_Assistants_People FOREIGN KEY (Id) REFERENCES PeopleTbl(Id)
 );
 
 CREATE TABLE TherapistsTbl (
-    Id INT IDENTITY(1,1) PRIMARY KEY,
-    PersonId INT NOT NULL UNIQUE,
-    CONSTRAINT FK_Therapists_People FOREIGN KEY (PersonId) REFERENCES PeopleTbl(Id)
+   
+    Id INT NOT NULL UNIQUE,
+    CONSTRAINT FK_Therapists_People FOREIGN KEY (Id) REFERENCES PeopleTbl(Id)
 );
 
 CREATE TABLE ParentsTbl (
-    Id INT IDENTITY(1,1) PRIMARY KEY,
+    
     PersonId INT NOT NULL UNIQUE,
-    CONSTRAINT FK_Parents_People FOREIGN KEY (PersonId) REFERENCES PeopleTbl(Id)
+    CONSTRAINT FK_Parents_People FOREIGN KEY (Id) REFERENCES PeopleTbl(Id)
 );
 
 ---------------------------------------------------------------------
